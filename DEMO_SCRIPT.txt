@@ -1,0 +1,60 @@
+================================================================================
+DISASTER RESPONSE AGENT - DEMO VIDEO SCRIPT (Duration: ~2-3 Minutes)
+================================================================================
+
+[VISUAL: Cover page banner image (cover_page_banner.png) showing abstract disaster coordination aesthetics, then transitioning to show the presenter's screen displaying the ADK Playground interface at http://127.0.0.1:18081]
+
+---
+SECTION 1: INTRO & ELEVATOR PITCH (0:00 - 0:30)
+---
+
+SPOKEN:
+"Hello! Today, I am excited to demonstrate the Disaster Response Agent—a graph-driven, multi-agent assistant built on the Google Agent Development Kit (ADK 2.0). 
+
+In critical emergency situations, dispatchers are often overwhelmed with raw data, and coordinating resources is highly time-sensitive. This agent automates the ingestion and analysis of emergency reports, ensures data privacy and security at the boundary, and drafts complete operational safety plans with human-in-the-loop validation."
+
+---
+SECTION 2: THE PROBLEM (0:30 - 1:00)
+---
+
+SPOKEN:
+"When an emergency strikes, dispatchers receive unscreened text containing critical location details, but also sensitive personal information like phone numbers and email addresses. 
+
+Without validation, these inputs can expose systems to prompt injection attacks, leak PII, or trigger AI processing for unrelated requests. Once validated, coordinating nearby shelter availability and weather warnings is typically a manual, disjointed search process. The Disaster Response Agent solves all of these problems in a single unified graph workflow."
+
+---
+SECTION 3: WALKTHROUGH & INTERACTIVE PLAYGROUND (1:00 - 2:00)
+---
+
+[VISUAL: Presenter types the Test Case 1 prompt into the playground chat input box: "There is a major flood in San Francisco near the Mission District. High winds and water levels are rising rapidly. Please alert emergency services. My name is Alex, contact me at alex.jones@email.com or 415-555-8899."]
+
+SPOKEN:
+"Let's see the agent in action. We'll send an emergency report regarding a flood in San Francisco. Note that it contains an email and phone number.
+
+As soon as I submit this query, the graph triggers. The first node is our Security Checkpoint. It instantly redacts the email and phone number to protect citizen privacy, and validates that the report is a legitimate emergency query. 
+
+Next, the workflow routes the sanitized text to the Orchestrator LLM Agent. The Orchestrator uses ADK AgentTools to delegate tasks: it calls the Alert Analyzer, which executes a custom MCP tool to query real-time weather radar warnings. Then, it calls the Resource Coordinator, which queries another MCP tool to check available shelter capacity in San Francisco.
+
+Finally, the Orchestrator compiles a structured plan. But instead of sending it out blindly, the workflow pauses at the Human-in-the-Loop node. As a dispatcher, I am presented with the plan and asked for my explicit approval. I will type 'yes' to approve it."
+
+[VISUAL: Presenter inputs "yes" into the approval input box. The playground resolves and outputs the final approved and activated plan.]
+
+SPOKEN:
+"Once approved, the workflow transitions to the Final Output node, activating the response plan."
+
+---
+SECTION 4: TECH STACK & SUMMARY (2:00 - 2:30)
+---
+
+[VISUAL: Transition to display the architecture diagram image (architecture_diagram.png) on screen.]
+
+SPOKEN:
+"Under the hood, the Disaster Response Agent is powered by:
+- ADK 2.0 Workflows: Defining a deterministic execution graph with conditional edges.
+- Multi-Agent Orchestration: Delegating specialized roles using AgentTools.
+- Python MCP SDK: Running a local Model Context Protocol server exposing real-time API integrations.
+- Security-First Ingestion: Scrubbing PII and blocking prompt injections at the gateway.
+
+This architecture ensures that AI agents remain safe, reliable, and grounded in real-world data during critical operations. Thank you for watching!"
+
+================================================================================
